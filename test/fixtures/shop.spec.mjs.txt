@@ -1,0 +1,19 @@
+import { test, expect } from 'playwright/test';
+const url = 'file://' + process.cwd() + '/page.html';
+test('TC-CHK-006 Order total shows 548.00', async ({ page }) => {
+  await page.goto(url);
+  await expect(page.locator('#total')).toHaveText('548.00');
+});
+test('TC-CHK-027 Pay button exists', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('#pay').click();
+});
+test('TC-CHK-029 Rounding with 3 items', async ({ page }) => {
+  await page.goto(url);
+  await expect(page.locator('#total')).toHaveText('99.99', { timeout: 500 });
+});
+test('TC-CART-031 Badge updates', async ({ page }, info) => {
+  await page.goto(url);
+  expect(info.retry).toBe(1);
+});
+test.skip('TC-CHK-039 Pay in USD', async () => {});

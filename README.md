@@ -1,6 +1,6 @@
 # dester verify
 
-Author: Destine April | Version: 0.1.0 | License: MIT
+Author: Destine April | Version: 0.2.0 | License: MIT
 
 > Most QA reports tell you what passed. A dester Trust Report proves it.
 
@@ -39,7 +39,27 @@ It also writes `trust-report.html`: one page you can open offline or attach to a
 ```bash
 node bin/dester.mjs verify path/to/cases.csv --evidence-root path/to/qa-project-folder
 node bin/dester.mjs verify path/to/product-test-cases     # a dester cases repo: reads every modules/*/cases.csv
+node bin/dester.mjs verify playwright-report/results.json  # a Playwright JSON report
 ```
+
+### Playwright
+
+Add the JSON reporter to `playwright.config`, and keep screenshots or traces so a Pass can be proven:
+
+```js
+reporter: [['json', { outputFile: 'results.json' }]],
+use: { screenshot: 'on', trace: 'retain-on-failure' },
+```
+
+Each test becomes a case. A case ID in the title (`TC-CHK-006 Order total`) is kept, `@p1` tags set the
+priority. Passed is Pass, failed is Bug (not yet refereed), flaky is Flaky, skipped is Not run. verify also reads
+each passing test's body from the spec file and flags a test with no `expect()` or `assert` in it: a test that
+checks nothing always passes. Use `--source <dir>` if the spec files are not at the report's `rootDir`.
+
+### TestRail, Qase and spreadsheets
+
+Status words are mapped to the one label list: Passed is Pass, Failed is Bug (with a note to referee it first),
+Retest, Untested, Skipped and Invalid are Not run, Blocked is Blocked.
 
 | Option | Does |
 |---|---|
@@ -67,6 +87,8 @@ Columns it understands: `ID`/`Case ID`, `Title`, `Priority`, `Basis`, `Expected`
 | Human Pass with a real value but no file | Supported |
 | Unknown label, duplicate ID, `Setup` left as a final label, run date in the future | Broken record |
 | Executed result with no who, how or when | Warning |
+| Playwright Pass with no `expect()` or `assert` in the test body | Supported at best |
+| Playwright Pass with no screenshot or trace kept | Supported at best |
 | Counts: Blocked never counts as executed | Shown with the math |
 
 Every Pass gets a tier: **Proven** (file exists, real value, Confirmed or Standard basis), **Supported** (real
@@ -80,8 +102,9 @@ Observed-basis Pass, plus 20% of the other Passes at random (same file gives the
 - It checks the records, not the app. A Proven Pass means the proof exists and is not empty, not that someone
   looked at it. Re-running the sample is the next step (planned).
 - Evidence given as a link (`https://...`) cannot be checked offline and is marked as not checked.
-- Playwright JSON reports, and TestRail or Qase exports with their exact column names, are planned importers.
-  Today it reads any CSV with the columns above.
+- The "no assertion" check reads the test body only. Checks hidden in helper functions or page objects show as a
+  false alarm, so it lowers a Pass to Supported instead of calling it Unproven.
+- Not tested yet on real TestRail or Qase export files, only on their column and status names.
 
 ## The rules behind it
 

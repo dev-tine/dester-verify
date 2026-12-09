@@ -1,7 +1,7 @@
 {
   "name": "dester-verify",
-  "version": "0.1.0",
-  "description": "Audit a QA test run: find every Pass without proof, every count that does not add up, and show the real pass rate. No AI needed.",
+  "version": "0.2.0",
+  "description": "Audit a QA test run (dester CSV, TestRail, Qase or Playwright JSON): find every Pass without proof and show the pass rate you can stand behind. No AI, no dependencies.",
   "type": "module",
   "bin": {
     "dester": "bin/dester.mjs"
