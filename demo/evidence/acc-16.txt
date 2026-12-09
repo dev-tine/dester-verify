@@ -1,0 +1,3 @@
+Run 2026-12-07
+Checked: New name shows in header
+Seen: Header shows "QA Test Buyer 01B"

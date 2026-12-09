@@ -1,0 +1,3 @@
+Run 2026-12-07
+Checked: One line, quantity 2, subtotal 998.00
+Seen: One line, qty 2, subtotal 998.00

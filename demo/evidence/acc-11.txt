@@ -1,0 +1,3 @@
+Run 2026-12-07
+Checked: Error "Email already registered"
+Seen: Error "Email already registered"

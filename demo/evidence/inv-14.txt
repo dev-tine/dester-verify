@@ -1,0 +1,3 @@
+Run 2026-12-07
+Checked: Add button disabled, label "Sold out"
+Seen: Button disabled, "Sold out" label

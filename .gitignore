@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+# Trust Reports can hold real case data, never commit them
+trust-report*.html
+# Real runs, evidence and secrets never belong in this public repo
+qa-*/
+.env
+.env.*
+*.png
+*.jpg
+*.jpeg

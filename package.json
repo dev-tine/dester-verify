@@ -1,0 +1,37 @@
+{
+  "name": "dester-verify",
+  "version": "0.1.0",
+  "description": "Audit a QA test run: find every Pass without proof, every count that does not add up, and show the real pass rate. No AI needed.",
+  "type": "module",
+  "bin": {
+    "dester": "bin/dester.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/dester.mjs verify demo/cases.csv --report demo/trust-report.html"
+  },
+  "author": "Destine April",
+  "license": "MIT",
+  "keywords": [
+    "qa",
+    "testing",
+    "test-report",
+    "verification",
+    "evidence",
+    "playwright",
+    "testrail"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev-tine/dester-verify.git"
+  }
+}

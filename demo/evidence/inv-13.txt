@@ -1,0 +1,3 @@
+Run 2026-12-07
+Checked: Stock for SKU QA-001 goes 20 to 19
+Seen: Stock 20 -> 19
