@@ -68,6 +68,7 @@ export function verify(records, header, { evidenceExists = () => null, today = n
     if (seen.has(c.id)) f('DUPLICATE_ID', 'error', `Same ID as row ${seen.get(c.id)}. Counts would double.`);
     else seen.set(c.id, c.row);
 
+    if (c.label === 'Bug' && /^fail/i.test(c.rawStatus.trim())) f('FAILED_NOT_REFEREED', 'info', `"${c.rawStatus}" is counted as Bug. A failure is a Bug only after ruling out Setup (my data or environment) and Flaky.`);
     if (c.label === null) { f('UNKNOWN_LABEL', 'error', `"${c.rawStatus}" is not one of the 8 result labels.`); c.label = 'Not run'; }
     else if (c.label === '') { c.label = 'Not run'; }
     if (c.basis === null) f('UNKNOWN_BASIS', 'warn', `Basis "${c.rawBasis}" is not Confirmed, Observed, Hypothesis or Standard.`);
@@ -102,11 +103,13 @@ export function verify(records, header, { evidenceExists = () => null, today = n
           else proof = 'human';
         } else {
           const paths = c.evidence.split(/[;|]/).map((p) => p.trim()).filter(Boolean);
-          const states = paths.map((p) => [p, evidenceExists(p)]);
+          const onlyReport = paths.every((p) => p.startsWith('report:'));
+          const states = paths.filter((p) => !p.startsWith('report:')).map((p) => [p, p.startsWith('inline:') ? 'ok' : evidenceExists(p)]);
           const bad = states.filter(([, s]) => s === 'missing' || s === 'empty');
           const unchecked = states.filter(([, s]) => s === null || s === undefined);
           for (const [p, s] of bad) f(s === 'missing' ? 'EVIDENCE_MISSING' : 'EVIDENCE_EMPTY', 'unproven', `Evidence "${p}" ${s === 'missing' ? 'does not exist' : 'is an empty file'}.`);
-          if (!bad.length && unchecked.length) { proof = 'unchecked'; f('EVIDENCE_NOT_CHECKED', 'warn', 'Evidence path could not be checked (link or no evidence folder given).'); }
+          if (onlyReport) { proof = 'log'; f('AUTO_NO_ARTIFACT', 'weak', 'Passed in the automation report, but no screenshot or trace was kept. Set screenshot or trace to "on" to make it provable.'); }
+          else if (!bad.length && unchecked.length) { proof = 'unchecked'; f('EVIDENCE_NOT_CHECKED', 'warn', 'Evidence path could not be checked (link or no evidence folder given).'); }
           else if (!bad.length) proof = 'file';
         }
       } else if (isAI(c.runBy)) {
@@ -117,6 +120,8 @@ export function verify(records, header, { evidenceExists = () => null, today = n
       }
       // A vague actual with no evidence is already flagged above; one finding per problem.
 
+      if (r._assertCheck === 'none') f('PASS_NO_ASSERTION', 'weak', 'No expect() or assert found in the test body. A test that checks nothing always passes. If the checks live in helper functions, this is a false alarm.');
+      if (r._assertCheck === 'unknown') f('ASSERT_NOT_CHECKED', 'info', 'Could not read the test body to look for assertions.');
       if (c.basis === 'Hypothesis') f('PASS_ON_GUESS', 'weak', 'Expected result is a Hypothesis (from code or a guess). The app matches the guess, not a confirmed rule.');
       if (c.basis === 'Observed') f('PASS_ON_OBSERVED', 'weak', 'Expected result is Observed: the app did it, nobody confirmed it should. This Pass can only ever agree with the app.');
 

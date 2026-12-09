@@ -1,0 +1,377 @@
+{
+ "config": {
+  "rootDir": "/qa/checks",
+  "version": "1.63.0"
+ },
+ "suites": [
+  {
+   "title": "shop.spec.mjs",
+   "file": "shop.spec.mjs",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "TC-CHK-006 Order total shows 548.00",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 393,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-09T04:45:53.698Z",
+         "annotations": [],
+         "attachments": [
+          {
+           "name": "screenshot",
+           "contentType": "image/png",
+           "path": "/qa/checks/test-results/shop-TC-CHK-006-Order-total-shows-548-00/test-finished-1.png"
+          }
+         ]
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "06242ac6098711d3bafe-c90c6482e14b52eb062e",
+     "file": "shop.spec.mjs",
+     "line": 3,
+     "column": 1
+    },
+    {
+     "title": "TC-CHK-027 Pay button exists",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 175,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-09T04:45:54.579Z",
+         "annotations": [],
+         "attachments": [
+          {
+           "name": "screenshot",
+           "contentType": "image/png",
+           "path": "/qa/checks/test-results/shop-TC-CHK-027-Pay-button-exists/test-finished-1.png"
+          }
+         ]
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "06242ac6098711d3bafe-da3183dba0ff27198054",
+     "file": "shop.spec.mjs",
+     "line": 7,
+     "column": 1
+    },
+    {
+     "title": "TC-CHK-029 Rounding with 3 items",
+     "ok": false,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "failed",
+         "duration": 624,
+         "error": {
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"99.99\"\u001b[39m\nReceived: \u001b[31m\"548.00\"\u001b[39m\nTimeout:  500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    6 \u00d7 locator resolved to <span id=\"total\">548.00</span>\u001b[22m\n\u001b[2m      - unexpected value \"548.00\"\u001b[22m\n",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"99.99\"\u001b[39m\nReceived: \u001b[31m\"548.00\"\u001b[39m\nTimeout:  500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    6 \u00d7 locator resolved to <span id=\"total\">548.00</span>\u001b[22m\n\u001b[2m      - unexpected value \"548.00\"\u001b[22m\n\n    at /qa/checks/shop.spec.mjs:13:40",
+          "location": {
+           "file": "/qa/checks/shop.spec.mjs",
+           "column": 40,
+           "line": 13
+          },
+          "snippet": "  11 | test('TC-CHK-029 Rounding with 3 items', async ({ page }) => {\n  12 |   await page.goto(url);\n> 13 |   await expect(page.locator('#total')).toHaveText('99.99', { timeout: 500 });\n     |                                        ^\n  14 | });\n  15 | test('TC-CART-031 Badge updates', async ({ page }, info) => {\n  16 |   await page.goto(url);"
+         },
+         "errors": [
+          {
+           "location": {
+            "file": "/qa/checks/shop.spec.mjs",
+            "column": 40,
+            "line": 13
+           },
+           "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"99.99\"\u001b[39m\nReceived: \u001b[31m\"548.00\"\u001b[39m\nTimeout:  500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    6 \u00d7 locator resolved to <span id=\"total\">548.00</span>\u001b[22m\n\u001b[2m      - unexpected value \"548.00\"\u001b[22m\n\n\n  11 | test('TC-CHK-029 Rounding with 3 items', async ({ page }) => {\n  12 |   await page.goto(url);\n> 13 |   await expect(page.locator('#total')).toHaveText('99.99', { timeout: 500 });\n     |                                        ^\n  14 | });\n  15 | test('TC-CART-031 Badge updates', async ({ page }, info) => {\n  16 |   await page.goto(url);\n    at /qa/checks/shop.spec.mjs:13:40"
+          }
+         ],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-09T04:45:54.770Z",
+         "annotations": [],
+         "attachments": [
+          {
+           "name": "screenshot",
+           "contentType": "image/png",
+           "path": "/qa/checks/test-results/shop-TC-CHK-029-Rounding-with-3-items/test-failed-1.png"
+          },
+          {
+           "name": "error-context",
+           "contentType": "text/markdown",
+           "path": "/qa/checks/test-results/shop-TC-CHK-029-Rounding-with-3-items/error-context.md"
+          },
+          {
+           "name": "trace",
+           "contentType": "application/zip",
+           "path": "/qa/checks/test-results/shop-TC-CHK-029-Rounding-with-3-items/trace.zip"
+          }
+         ],
+         "errorLocation": {
+          "file": "/qa/checks/shop.spec.mjs",
+          "column": 40,
+          "line": 13
+         }
+        },
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "failed",
+         "duration": 644,
+         "error": {
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"99.99\"\u001b[39m\nReceived: \u001b[31m\"548.00\"\u001b[39m\nTimeout:  500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    6 \u00d7 locator resolved to <span id=\"total\">548.00</span>\u001b[22m\n\u001b[2m      - unexpected value \"548.00\"\u001b[22m\n",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"99.99\"\u001b[39m\nReceived: \u001b[31m\"548.00\"\u001b[39m\nTimeout:  500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    6 \u00d7 locator resolved to <span id=\"total\">548.00</span>\u001b[22m\n\u001b[2m      - unexpected value \"548.00\"\u001b[22m\n\n    at /qa/checks/shop.spec.mjs:13:40",
+          "location": {
+           "file": "/qa/checks/shop.spec.mjs",
+           "column": 40,
+           "line": 13
+          },
+          "snippet": "  11 | test('TC-CHK-029 Rounding with 3 items', async ({ page }) => {\n  12 |   await page.goto(url);\n> 13 |   await expect(page.locator('#total')).toHaveText('99.99', { timeout: 500 });\n     |                                        ^\n  14 | });\n  15 | test('TC-CART-031 Badge updates', async ({ page }, info) => {\n  16 |   await page.goto(url);"
+         },
+         "errors": [
+          {
+           "location": {
+            "file": "/qa/checks/shop.spec.mjs",
+            "column": 40,
+            "line": 13
+           },
+           "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#total')\nExpected: \u001b[32m\"99.99\"\u001b[39m\nReceived: \u001b[31m\"548.00\"\u001b[39m\nTimeout:  500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#total') with timeout 500ms\u001b[22m\n\u001b[2m  - waiting for locator('#total')\u001b[22m\n\u001b[2m    6 \u00d7 locator resolved to <span id=\"total\">548.00</span>\u001b[22m\n\u001b[2m      - unexpected value \"548.00\"\u001b[22m\n\n\n  11 | test('TC-CHK-029 Rounding with 3 items', async ({ page }) => {\n  12 |   await page.goto(url);\n> 13 |   await expect(page.locator('#total')).toHaveText('99.99', { timeout: 500 });\n     |                                        ^\n  14 | });\n  15 | test('TC-CART-031 Badge updates', async ({ page }, info) => {\n  16 |   await page.goto(url);\n    at /qa/checks/shop.spec.mjs:13:40"
+          }
+         ],
+         "stdout": [],
+         "stderr": [],
+         "retry": 1,
+         "startTime": "2026-12-09T04:45:55.835Z",
+         "annotations": [],
+         "attachments": [
+          {
+           "name": "screenshot",
+           "contentType": "image/png",
+           "path": "/qa/checks/test-results/shop-TC-CHK-029-Rounding-with-3-items-retry1/test-failed-1.png"
+          },
+          {
+           "name": "error-context",
+           "contentType": "text/markdown",
+           "path": "/qa/checks/test-results/shop-TC-CHK-029-Rounding-with-3-items-retry1/error-context.md"
+          },
+          {
+           "name": "trace",
+           "contentType": "application/zip",
+           "path": "/qa/checks/test-results/shop-TC-CHK-029-Rounding-with-3-items-retry1/trace.zip"
+          }
+         ],
+         "errorLocation": {
+          "file": "/qa/checks/shop.spec.mjs",
+          "column": 40,
+          "line": 13
+         }
+        }
+       ],
+       "status": "unexpected"
+      }
+     ],
+     "id": "06242ac6098711d3bafe-23463b984ea9a39cbebe",
+     "file": "shop.spec.mjs",
+     "line": 11,
+     "column": 1
+    },
+    {
+     "title": "TC-CART-031 Badge updates",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 2,
+         "parallelIndex": 0,
+         "status": "failed",
+         "duration": 201,
+         "error": {
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /qa/checks/shop.spec.mjs:17:22",
+          "location": {
+           "file": "/qa/checks/shop.spec.mjs",
+           "column": 22,
+           "line": 17
+          },
+          "snippet": "  15 | test('TC-CART-031 Badge updates', async ({ page }, info) => {\n  16 |   await page.goto(url);\n> 17 |   expect(info.retry).toBe(1);\n     |                      ^\n  18 | });\n  19 | test.skip('TC-CHK-039 Pay in USD', async () => {});\n  20 |"
+         },
+         "errors": [
+          {
+           "location": {
+            "file": "/qa/checks/shop.spec.mjs",
+            "column": 22,
+            "line": 17
+           },
+           "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  15 | test('TC-CART-031 Badge updates', async ({ page }, info) => {\n  16 |   await page.goto(url);\n> 17 |   expect(info.retry).toBe(1);\n     |                      ^\n  18 | });\n  19 | test.skip('TC-CHK-039 Pay in USD', async () => {});\n  20 |\n    at /qa/checks/shop.spec.mjs:17:22"
+          }
+         ],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-09T04:45:56.949Z",
+         "annotations": [],
+         "attachments": [
+          {
+           "name": "screenshot",
+           "contentType": "image/png",
+           "path": "/qa/checks/test-results/shop-TC-CART-031-Badge-updates/test-failed-1.png"
+          },
+          {
+           "name": "error-context",
+           "contentType": "text/markdown",
+           "path": "/qa/checks/test-results/shop-TC-CART-031-Badge-updates/error-context.md"
+          },
+          {
+           "name": "trace",
+           "contentType": "application/zip",
+           "path": "/qa/checks/test-results/shop-TC-CART-031-Badge-updates/trace.zip"
+          }
+         ],
+         "errorLocation": {
+          "file": "/qa/checks/shop.spec.mjs",
+          "column": 22,
+          "line": 17
+         }
+        },
+        {
+         "workerIndex": 3,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 128,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 1,
+         "startTime": "2026-12-09T04:45:57.649Z",
+         "annotations": [],
+         "attachments": [
+          {
+           "name": "screenshot",
+           "contentType": "image/png",
+           "path": "/qa/checks/test-results/shop-TC-CART-031-Badge-updates-retry1/test-finished-1.png"
+          }
+         ]
+        }
+       ],
+       "status": "flaky"
+      }
+     ],
+     "id": "06242ac6098711d3bafe-67121deda358f53bd96e",
+     "file": "shop.spec.mjs",
+     "line": 15,
+     "column": 1
+    },
+    {
+     "title": "TC-CHK-039 Pay in USD",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [
+        {
+         "type": "skip",
+         "location": {
+          "file": "/qa/checks/shop.spec.mjs",
+          "line": 19,
+          "column": 6
+         }
+        }
+       ],
+       "expectedStatus": "skipped",
+       "projectId": "",
+       "projectName": "",
+       "results": [
+        {
+         "workerIndex": 3,
+         "parallelIndex": 0,
+         "status": "skipped",
+         "duration": 0,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-09T04:45:57.861Z",
+         "annotations": [
+          {
+           "type": "skip",
+           "location": {
+            "file": "/qa/checks/shop.spec.mjs",
+            "line": 19,
+            "column": 6
+           }
+          }
+         ],
+         "attachments": []
+        }
+       ],
+       "status": "skipped"
+      }
+     ],
+     "id": "06242ac6098711d3bafe-c7c9346d79a2e64362e0",
+     "file": "shop.spec.mjs",
+     "line": 19,
+     "column": 6
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-12-09T04:45:53.284Z",
+  "duration": 4622.896000000001,
+  "expected": 2,
+  "skipped": 1,
+  "unexpected": 1,
+  "flaky": 1
+ }
+}
